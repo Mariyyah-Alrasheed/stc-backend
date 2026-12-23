@@ -1,4 +1,4 @@
-import yfinance as yf
+from market_data import get_history
 import numpy as np
 import pandas as pd
 from tensorflow.keras.models import load_model
@@ -19,7 +19,7 @@ number = 4
 
 # Function to fetch stock data from Yahoo Finance
 def fetch_data_from_yf(company, start_date):
-    df = yf.download(company, start=start_date)
+    df = get_history(company, start_date)
     df = df[['Close']]  
     return df
 
