@@ -77,11 +77,34 @@ def generate_investment_advice(predictions, company_name):
         f"The stock price trend appears to be {trend}. Provide specific reasons for your recommendation."
     )
 
-    response = openai.ChatCompletion.create(
-        model="gpt-5.4-mini",
-        messages=[{"role": "system", "content": "You are a financial market analyst."},
-                  {"role": "user", "content": prompt}],
-        max_completion_tokens=2000,
+    try:
+        response = openai.ChatCompletion.create(
+            model="gpt-5.4-mini",
+            messages=[{"role": "system", "content": "You are a financial market analyst."},
+                      {"role": "user", "content": prompt}],
+            max_completion_tokens=2000,
+        )
+        return response['choices'][0]['message']['content'].strip()
+    except Exception as e:
+        print(f"OpenAI advice unavailable, using rule-based advice: {e}")
+        return rule_based_advice(predictions, company_name)
+
+
+# Simple recommendation from the predicted trend, used when the AI advice is unavailable
+def rule_based_advice(predictions, company_name):
+    start, end = float(predictions[0]), float(predictions[-1])
+    change = (end - start) / start * 100
+    if change > 1:
+        action = "Buy"
+        reason = "the model predicts the price will rise"
+    elif change < -1:
+        action = "Sell"
+        reason = "the model predicts the price will fall"
+    else:
+        action = "Hold"
+        reason = "the model predicts little change in price"
+    return (
+        f"Recommendation: {action}. For {company_name}, {reason} from ${start:.2f} to ${end:.2f} "
+        f"({change:+.2f}%) over the forecast period. "
+        "This is an automatic recommendation based only on the predicted trend, not financial advice."
     )
-    
-    return response['choices'][0]['message']['content'].strip()
