@@ -4,10 +4,10 @@ A Flask API that predicts upcoming stock closing prices with an LSTM model and g
 
 ## How it works
 
-1. Pulls the latest daily stock data from Yahoo Finance (`yfinance`).
+1. Pulls the latest daily stock data from Yahoo Finance (`yfinance`), cached in memory for an hour, with Stooq as a fallback source when Yahoo rate-limits the server.
 2. Scales the closing prices with the saved MinMaxScaler and builds a 60-day input sequence.
 3. A trained LSTM model (TensorFlow/Keras) predicts the next days one by one, feeding each prediction back into the sequence.
-4. The predicted prices are sent to OpenAI GPT-4, which returns a buy / hold / sell recommendation with its reasons.
+4. The predicted prices are sent to the OpenAI API, which returns a buy / hold / sell recommendation with its reasons. If the AI call is unavailable, the API returns a simple recommendation based on the predicted trend.
 5. Generates analysis charts (price distribution, outliers, moving averages) for the frontend.
 
 Trained models are included for Apple (AAPL), Microsoft (MSFT) and Google (GOOGL).
