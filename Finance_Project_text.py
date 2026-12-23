@@ -78,10 +78,10 @@ def generate_investment_advice(predictions, company_name):
     )
 
     response = openai.ChatCompletion.create(
-        model="gpt-4",
+        model="gpt-5.4-mini",
         messages=[{"role": "system", "content": "You are a financial market analyst."},
                   {"role": "user", "content": prompt}],
-        max_tokens=300,
+        max_completion_tokens=2000,
     )
     
     return response['choices'][0]['message']['content'].strip()
