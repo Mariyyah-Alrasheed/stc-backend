@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import matplotlib
 import seaborn as sns
-import yfinance as yf
+from market_data import get_history
 import numpy as np
 import pandas as pd
 import os
@@ -10,7 +10,7 @@ matplotlib.use('Agg')  # Use non-interactive backend
 
 # Function to fetch stock data
 def fetch_data_from_yf_for_images(company, start_date):
-    df = yf.download(company, start=start_date)
+    df = get_history(company, start_date)
 
     # Make sure to set the directory for saving images
     image_dir = f"static/images/{company}"
